@@ -17,3 +17,7 @@ set(CMAKE_COMPILER_WARNING_AS_ERROR ON)
 add_executable(${PROJECT_NAME}
     src/main.cpp
 )
+
+if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
+    target_compile_options(${PROJECT_NAME} PRIVATE -fexperimental-library)
+endif()
