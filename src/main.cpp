@@ -107,7 +107,7 @@ int main(int argc, char** argv)
     while (std::cin >> input) {
       const auto start = std::chrono::steady_clock::now();
       std::vector<std::size_t> results(input.thread_count_, 0);
-      std::vector<std::jthread> threads;
+      std::vector<std::thread> threads;
 
       threads.reserve(input.thread_count_);
 
@@ -116,6 +116,10 @@ int main(int argc, char** argv)
       for (std::size_t i = 0; i < input.thread_count_; ++i) {
         const auto tries = tries_per_thread + (i < remainder);
         threads.emplace_back(countHits, std::ref(results), std::cref(args), i, tries);
+      }
+
+      for (auto& thread: threads) {
+        thread.join();
       }
 
       const auto end = std::chrono::steady_clock::now();
